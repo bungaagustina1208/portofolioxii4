@@ -1,1225 +1,685 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" class="h-full">
  <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bite Me - Destinasi Wisata Lokal Premium</title>
-  <meta name="description" content="Jelajahi destinasi wisata lokal terbaik dengan Bite Me. Platform wisata premium untuk pengalaman tak terlupakan.">
+  <title>Bunga Agustina Sukmalasari - Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/_sdk/element_sdk.js"></script>
-  <script src="/_sdk/data_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Poppins:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
   <style>
     body {
       box-sizing: border-box;
     }
     
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
+    * {
+      scroll-behavior: smooth;
     }
     
-    @keyframes slideIn {
-      from { transform: translateX(-100%); }
-      to { transform: translateX(0); }
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .font-body {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
     
     @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-20px); }
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
     }
     
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.5; }
+    @keyframes pulse-soft {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
     }
     
-    .animate-fade-in { animation: fadeIn 0.8s ease-out; }
-    .animate-slide-in { animation: slideIn 0.6s ease-out; }
-    .animate-float { animation: float 3s ease-in-out infinite; }
-    .animate-pulse-slow { animation: pulse 2s ease-in-out infinite; }
-    
-    .glass-effect {
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+    .animate-fade-in-up {
+      animation: fadeInUp 0.8s ease-out forwards;
     }
     
-    .dark .glass-effect {
-      background: rgba(0, 0, 0, 0.3);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
     }
     
-    .parallax-bg {
-      background-attachment: fixed;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-size: cover;
+    .animate-delay-1 {
+      animation-delay: 0.1s;
     }
     
-    .gradient-text {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    .animate-delay-2 {
+      animation-delay: 0.2s;
     }
     
-    .dark .gradient-text {
-      background: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    .animate-delay-3 {
+      animation-delay: 0.3s;
     }
     
-    .scroll-indicator {
+    .animate-delay-4 {
+      animation-delay: 0.4s;
+    }
+    
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
       position: absolute;
-      bottom: 30px;
-      left: 50%;
-      transform: translateX(-50%);
-      animation: float 2s ease-in-out infinite;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #6b7c6e;
+      transition: width 0.3s ease;
     }
     
-    .star-rating svg {
-      transition: fill 0.2s ease;
+    .nav-link:hover::after {
+      width: 100%;
     }
     
-    .star-rating:hover svg {
-      fill: currentColor;
+    .skill-bar {
+      background: linear-gradient(90deg, #8fa38f 0%, #a8b5a0 100%);
+      transition: width 1s ease-out;
     }
     
-    .chat-bubble {
-      max-width: 80%;
-      word-wrap: break-word;
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
     
-    .destination-card {
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    
-    .destination-card:hover {
+    .card-hover:hover {
       transform: translateY(-8px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 20px 40px rgba(107, 124, 110, 0.2);
     }
     
-    .dark .destination-card:hover {
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    .gradient-sage {
+      background: linear-gradient(135deg, #e8ede5 0%, #d4ddd0 50%, #c5d1c0 100%);
+    }
+    
+    .gradient-sage-dark {
+      background: linear-gradient(135deg, #6b7c6e 0%, #5a6b5d 100%);
+    }
+    
+    .blob {
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      animation: blob-morph 8s ease-in-out infinite;
+    }
+    
+    @keyframes blob-morph {
+      0%, 100% {
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      }
+      50% {
+        border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+      }
+    }
+    
+    .section {
+      opacity: 0;
+    }
+    
+    .section.visible {
+      animation: fadeInUp 0.8s ease-out forwards;
     }
   </style>
   <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
  </head>
- <body class="font-sans antialiased transition-colors duration-300"><!-- Header / Navbar -->
-  <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-   <nav class="container mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-    <div class="flex items-center space-x-2">
-     <svg class="w-10 h-10" viewbox="0 0 50 50" fill="none"><circle cx="25" cy="25" r="23" stroke="currentColor" stroke-width="2" /> <path d="M25 15 L30 25 L25 35 L20 25 Z" fill="currentColor" />
-     </svg><span id="logo-text" class="text-2xl font-bold">Bite Me</span>
-    </div><!-- Desktop Menu -->
-    <div class="hidden md:flex items-center space-x-8"><a href="#home" class="nav-link hover:opacity-70 transition-opacity">Beranda</a> <a href="#destinations" class="nav-link hover:opacity-70 transition-opacity">Destinasi</a> <a href="#gallery" class="nav-link hover:opacity-70 transition-opacity">Galeri</a> <a href="#events" class="nav-link hover:opacity-70 transition-opacity">Event</a> <a href="#blog" class="nav-link hover:opacity-70 transition-opacity">Blog</a> <a href="#contact" class="nav-link hover:opacity-70 transition-opacity">Kontak</a>
-    </div>
-    <div class="flex items-center space-x-4"><!-- Language Switcher --> <select id="language-switcher" class="px-3 py-2 rounded-lg border-2 transition-colors"> <option value="id">🇮🇩 ID</option> <option value="en">🇬🇧 EN</option> </select> <!-- Dark Mode Toggle --> <button id="theme-toggle" class="p-2 rounded-lg hover:bg-opacity-20 transition-all">
-      <svg id="sun-icon" class="w-6 h-6 hidden" fill="currentColor" viewbox="0 0 24 24"><circle cx="12" cy="12" r="5" /> <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1m16.07-5.07l-4.24 4.24M9.17 14.83l-4.24 4.24m12.14 0l-4.24-4.24M9.17 9.17L4.93 4.93" />
-      </svg>
-      <svg id="moon-icon" class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
-      </svg></button> <!-- Mobile Menu Toggle --> <button id="mobile-menu-toggle" class="md:hidden p-2">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-      </svg></button>
-    </div>
-   </nav><!-- Mobile Menu -->
-   <div id="mobile-menu" class="md:hidden hidden">
-    <div class="px-4 py-4 space-y-3"><a href="#home" class="block hover:opacity-70 transition-opacity">Beranda</a> <a href="#destinations" class="block hover:opacity-70 transition-opacity">Destinasi</a> <a href="#gallery" class="block hover:opacity-70 transition-opacity">Galeri</a> <a href="#events" class="block hover:opacity-70 transition-opacity">Event</a> <a href="#blog" class="block hover:opacity-70 transition-opacity">Blog</a> <a href="#contact" class="block hover:opacity-70 transition-opacity">Kontak</a>
-    </div>
-   </div>
-  </header><!-- Hero Section -->
-  <section id="home" class="relative min-h-full flex items-center justify-center pt-20 overflow-hidden">
-   <div id="video-bg" class="absolute inset-0 z-0">
-    <div class="absolute inset-0 bg-gradient-to-br from-purple-900/50 to-blue-900/50"></div>
-   </div>
-   <div class="container mx-auto px-4 sm:px-6 relative z-10 text-center animate-fade-in">
-    <h1 id="hero-title" class="text-5xl sm:text-6xl md:text-7xl font-bold mb-6 gradient-text">Temukan Keindahan Tersembunyi</h1>
-    <p id="hero-subtitle" class="text-xl sm:text-2xl mb-8 opacity-90">Jelajahi destinasi wisata lokal terbaik dengan pengalaman premium</p><!-- Search Bar -->
-    <div class="max-w-2xl mx-auto mb-8">
-     <div class="flex items-center glass-effect rounded-full px-6 py-4 shadow-xl">
-      <svg class="w-6 h-6 mr-3 opacity-70" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-      </svg><input id="search-input" type="text" placeholder="Cari destinasi impian Anda..." class="flex-1 bg-transparent border-none outline-none text-lg">
-     </div>
-    </div>
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-4"><button id="explore-btn" class="px-8 py-4 rounded-full font-semibold text-white shadow-lg hover:shadow-xl transition-all hover:scale-105"> Mulai Jelajah </button> <button id="virtual-tour-btn" class="px-8 py-4 rounded-full font-semibold border-2 hover:bg-opacity-10 transition-all hover:scale-105"> Virtual Tour 360° </button>
-    </div>
-   </div>
-   <div class="scroll-indicator">
-    <svg class="w-6 h-10" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-    </svg>
-   </div>
-  </section><!-- Counter / Statistics -->
-  <section class="py-16">
-   <div class="container mx-auto px-4 sm:px-6">
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-     <div class="text-center animate-fade-in">
-      <div id="counter-destinations" class="text-4xl md:text-5xl font-bold mb-2 gradient-text">
-       150+
-      </div>
-      <div class="text-lg opacity-70">
-       Destinasi
+ <body class="h-full font-body bg-[#f5f7f4] text-[#3d4a3f] overflow-auto">
+  <div class="w-full min-h-full"><!-- Header / Navigation -->
+   <header id="header" class="fixed top-0 left-0 right-0 z-50 bg-[#f5f7f4]/95 backdrop-blur-sm border-b border-[#d4ddd0] transition-all duration-300">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex items-center justify-between h-16 sm:h-20">
+      <div class="flex-shrink-0"><a href="#home" class="font-display text-xl sm:text-2xl font-bold text-[#5a6b5d] hover:text-[#6b7c6e] transition-colors"> Bunga<span class="text-[#8fa38f]">.</span> </a>
+      </div><!-- Desktop Menu -->
+      <div class="hidden md:flex items-center space-x-8"><a href="#home" class="nav-link text-[#5a6b5d] hover:text-[#6b7c6e] font-medium transition-colors">Home</a> <a href="#about" class="nav-link text-[#5a6b5d] hover:text-[#6b7c6e] font-medium transition-colors">About</a> <a href="#portfolio" class="nav-link text-[#5a6b5d] hover:text-[#6b7c6e] font-medium transition-colors">Portfolio</a> <a href="#contact" class="nav-link text-[#5a6b5d] hover:text-[#6b7c6e] font-medium transition-colors">Contact</a>
+      </div><!-- Mobile Menu Button --> <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-[#e8ede5] transition-colors">
+       <svg class="w-6 h-6 text-[#5a6b5d]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div><!-- Mobile Menu -->
+     <div id="mobile-menu" class="hidden md:hidden pb-4">
+      <div class="flex flex-col space-y-3"><a href="#home" class="mobile-nav-link px-4 py-2 rounded-lg hover:bg-[#e8ede5] text-[#5a6b5d] font-medium transition-colors">Home</a> <a href="#about" class="mobile-nav-link px-4 py-2 rounded-lg hover:bg-[#e8ede5] text-[#5a6b5d] font-medium transition-colors">About</a> <a href="#portfolio" class="mobile-nav-link px-4 py-2 rounded-lg hover:bg-[#e8ede5] text-[#5a6b5d] font-medium transition-colors">Portfolio</a> <a href="#contact" class="mobile-nav-link px-4 py-2 rounded-lg hover:bg-[#e8ede5] text-[#5a6b5d] font-medium transition-colors">Contact</a>
       </div>
      </div>
-     <div class="text-center animate-fade-in">
-      <div id="counter-visitors" class="text-4xl md:text-5xl font-bold mb-2 gradient-text">
-       50K+
-      </div>
-      <div class="text-lg opacity-70">
-       Pengunjung
+    </nav>
+   </header><!-- Hero Section -->
+   <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20"><!-- Background Decorations -->
+    <div class="absolute top-20 right-10 w-64 h-64 bg-[#c5d1c0] blob opacity-30 animate-float"></div>
+    <div class="absolute bottom-20 left-10 w-48 h-48 bg-[#a8b5a0] blob opacity-20 animate-float animate-delay-2"></div>
+    <div class="absolute top-1/3 left-1/4 w-32 h-32 bg-[#8fa38f] rounded-full opacity-10 animate-float animate-delay-3"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
+     <div class="grid lg:grid-cols-2 gap-12 items-center"><!-- Text Content -->
+      <div class="text-center lg:text-left order-2 lg:order-1">
+       <p class="text-[#8fa38f] font-medium text-lg mb-4 animate-fade-in-up">👋 Halo, Saya</p>
+       <h1 id="hero-title" class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-[#3d4a3f] mb-6 animate-fade-in-up animate-delay-1">Bunga Agustina<br><span class="text-[#6b7c6e]">Sukmalasari</span></h1>
+       <p id="hero-tagline" class="text-xl sm:text-2xl text-[#6b7c6e] mb-4 animate-fade-in-up animate-delay-2">Pelajar SMAN 1 Subang</p>
+       <p id="hero-intro" class="text-[#5a6b5d] text-lg mb-8 max-w-lg mx-auto lg:mx-0 animate-fade-in-up animate-delay-3">Nama saya Bunga Agustina Sukmalasari, saya adalah seorang siswi kelas 12 yang memiliki passion dalam memasak dan baking.</p>
+       <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate-fade-in-up animate-delay-4"><a href="#portfolio" class="px-8 py-4 gradient-sage-dark text-white font-semibold rounded-full hover:shadow-lg hover:shadow-[#6b7c6e]/30 transition-all duration-300 transform hover:-translate-y-1"> 🎨 Lihat Portofolio </a> <a href="#contact" class="px-8 py-4 border-2 border-[#6b7c6e] text-[#6b7c6e] font-semibold rounded-full hover:bg-[#6b7c6e] hover:text-white transition-all duration-300"> 📧 Hubungi Saya </a>
+       </div>
+      </div><!-- Profile Image -->
+      <div class="order-1 lg:order-2 flex justify-center animate-fade-in-up">
+       <div class="relative">
+        <div class="w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 gradient-sage rounded-full flex items-center justify-center animate-float">
+         <div class="w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80 bg-[#e8ede5] rounded-full flex items-center justify-center shadow-xl">
+          <svg class="w-32 h-32 sm:w-40 sm:h-40 text-[#8fa38f]" fill="currentColor" viewbox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+          </svg>
+		  <img
+        src="https://raw.githubusercontent.com/jenniyyyang/Portofolio-XII-4/refs/heads/main/WhatsApp%20Image%202026-02-05%20at%2009.27.08.jpeg"
+        alt="Jennifer Yang"
+        class="w-full h-full object-cover"
+        loading="lazy"
+        onerror="console.error('Image failed to load:', this.src);"
+      />
+         </div>
+        </div><!-- Decorative Elements -->
+        <div class="absolute -top-4 -right-4 w-16 h-16 bg-[#a8b5a0] rounded-full flex items-center justify-center text-2xl animate-float animate-delay-1">
+         🌿
+        </div>
+        <div class="absolute -bottom-4 -left-4 w-12 h-12 bg-[#c5d1c0] rounded-full flex items-center justify-center text-xl animate-float animate-delay-3">
+         ✨
+        </div>
+       </div>
       </div>
      </div>
-     <div class="text-center animate-fade-in">
-      <div id="counter-reviews" class="text-4xl md:text-5xl font-bold mb-2 gradient-text">
-       12K+
-      </div>
-      <div class="text-lg opacity-70">
-       Ulasan
-      </div>
+    </div><!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce"><a href="#about" class="text-[#8fa38f] hover:text-[#6b7c6e] transition-colors">
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg></a>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="py-20 bg-white section">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <p class="text-[#8fa38f] font-medium mb-2">Kenali Saya</p>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#3d4a3f]">Tentang Saya</h2>
+      <div class="w-20 h-1 bg-[#8fa38f] mx-auto mt-4 rounded-full"></div>
      </div>
-     <div class="text-center animate-fade-in">
-      <div id="counter-rating" class="text-4xl md:text-5xl font-bold mb-2 gradient-text">
-       4.9★
+     <div class="grid lg:grid-cols-2 gap-12"><!-- Bio -->
+      <div class="space-y-6">
+       <div class="card-hover bg-[#f5f7f4] rounded-2xl p-6 sm:p-8">
+        <div class="flex items-center gap-4 mb-4">
+         <div class="w-12 h-12 gradient-sage-dark rounded-full flex items-center justify-center text-white text-xl">
+          👤
+         </div>
+         <h3 class="font-display text-xl font-semibold text-[#3d4a3f]">Biodata</h3>
+        </div>
+        <div class="space-y-3 text-[#5a6b5d]">
+         <p><span class="font-medium text-[#3d4a3f]">Nama:</span> Bunga Agustina Sukmalasari</p>
+         <p><span class="font-medium text-[#3d4a3f]">Tempat, Tanggal Lahir:</span> Subang, 12 Agustus 2008</p>
+         <p><span class="font-medium text-[#3d4a3f]">Status:</span> Pelajar Kelas 12</p>
+        </div>
+       </div>
+       <div class="card-hover bg-[#f5f7f4] rounded-2xl p-6 sm:p-8">
+        <div class="flex items-center gap-4 mb-4">
+         <div class="w-12 h-12 gradient-sage-dark rounded-full flex items-center justify-center text-white text-xl">
+          💖
+         </div>
+         <h3 class="font-display text-xl font-semibold text-[#3d4a3f]">Minat &amp; Tujuan</h3>
+        </div>
+        <p class="text-[#5a6b5d]">Yang saya minati yaitu <span class="font-medium text-[#6b7c6e]">memasak</span> dan <span class="font-medium text-[#6b7c6e]">baking</span>. Saya ingin terus mengembangkan kemampuan kuliner saya dan berbagi kreasi masakan dengan orang lain.</p>
+       </div>
+      </div><!-- Education & Experience -->
+      <div class="space-y-6">
+       <div class="card-hover bg-[#f5f7f4] rounded-2xl p-6 sm:p-8">
+        <div class="flex items-center gap-4 mb-6">
+         <div class="w-12 h-12 gradient-sage-dark rounded-full flex items-center justify-center text-white text-xl">
+          🎓
+         </div>
+         <h3 class="font-display text-xl font-semibold text-[#3d4a3f]">Pendidikan</h3>
+        </div>
+        <div class="space-y-4">
+         <div class="flex items-start gap-4">
+          <div class="w-3 h-3 bg-[#8fa38f] rounded-full mt-2 flex-shrink-0"></div>
+          <div>
+           <p class="font-medium text-[#3d4a3f]">SMAN 1 Subang</p>
+           <p class="text-sm text-[#8fa38f]">2023 - Sekarang</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-4">
+          <div class="w-3 h-3 bg-[#a8b5a0] rounded-full mt-2 flex-shrink-0"></div>
+          <div>
+           <p class="font-medium text-[#3d4a3f]">SMP IT Al-Majid</p>
+           <p class="text-sm text-[#8fa38f]">2020 - 2023</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-4">
+          <div class="w-3 h-3 bg-[#c5d1c0] rounded-full mt-2 flex-shrink-0"></div>
+          <div>
+           <p class="font-medium text-[#3d4a3f]">SD IT Alamy</p>
+           <p class="text-sm text-[#8fa38f]">2014 - 2020</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-4">
+          <div class="w-3 h-3 bg-[#d4ddd0] rounded-full mt-2 flex-shrink-0"></div>
+          <div>
+           <p class="font-medium text-[#3d4a3f]">TK IT Al-Hidayah</p>
+           <p class="text-sm text-[#8fa38f]">2011 - 2014</p>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="card-hover bg-[#f5f7f4] rounded-2xl p-6 sm:p-8">
+        <div class="flex items-center gap-4 mb-6">
+         <div class="w-12 h-12 gradient-sage-dark rounded-full flex items-center justify-center text-white text-xl">
+          🏆
+         </div>
+         <h3 class="font-display text-xl font-semibold text-[#3d4a3f]">Pengalaman Organisasi</h3>
+        </div>
+        <div class="space-y-3">
+         <div class="flex items-center gap-3 p-3 bg-white rounded-lg"><span class="text-xl">🩸</span>
+          <div>
+           <p class="font-medium text-[#3d4a3f]">Panitia Donor Darah</p>
+           <p class="text-sm text-[#8fa38f]">2024</p>
+          </div>
+         </div>
+         <div class="flex items-center gap-3 p-3 bg-white rounded-lg"><span class="text-xl">⛑️</span>
+          <div>
+           <p class="font-medium text-[#3d4a3f]">Panitia Diklat PMR</p>
+           <p class="text-sm text-[#8fa38f]">2025</p>
+          </div>
+         </div>
+        </div>
+       </div>
       </div>
-      <div class="text-lg opacity-70">
-       Rating
+     </div><!-- Skills Section -->
+     <div class="mt-16">
+      <h3 class="font-display text-2xl font-bold text-[#3d4a3f] text-center mb-10">Kemampuan Saya</h3>
+      <div class="grid md:grid-cols-2 gap-8"><!-- Hard Skills -->
+       <div class="card-hover bg-[#f5f7f4] rounded-2xl p-6 sm:p-8">
+        <div class="flex items-center gap-4 mb-6">
+         <div class="w-10 h-10 bg-[#8fa38f] rounded-full flex items-center justify-center text-white">
+          🔧
+         </div>
+         <h4 class="font-display text-lg font-semibold text-[#3d4a3f]">Hard Skills</h4>
+        </div>
+        <div class="space-y-4">
+         <div>
+          <div class="flex justify-between mb-2"><span class="text-[#5a6b5d] font-medium">🍳 Memasak</span> <span class="text-[#8fa38f]">85%</span>
+          </div>
+          <div class="w-full h-3 bg-[#e8ede5] rounded-full overflow-hidden">
+           <div class="skill-bar h-full rounded-full" style="width: 85%"></div>
+          </div>
+         </div>
+         <div>
+          <div class="flex justify-between mb-2"><span class="text-[#5a6b5d] font-medium">🧁 Baking</span> <span class="text-[#8fa38f]">80%</span>
+          </div>
+          <div class="w-full h-3 bg-[#e8ede5] rounded-full overflow-hidden">
+           <div class="skill-bar h-full rounded-full" style="width: 80%"></div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Soft Skills -->
+       <div class="card-hover bg-[#f5f7f4] rounded-2xl p-6 sm:p-8">
+        <div class="flex items-center gap-4 mb-6">
+         <div class="w-10 h-10 bg-[#6b7c6e] rounded-full flex items-center justify-center text-white">
+          💡
+         </div>
+         <h4 class="font-display text-lg font-semibold text-[#3d4a3f]">Soft Skills</h4>
+        </div>
+        <div class="flex flex-wrap gap-3"><span class="px-4 py-2 bg-white rounded-full text-[#5a6b5d] font-medium border border-[#d4ddd0] hover:border-[#8fa38f] hover:bg-[#e8ede5] transition-all cursor-default"> 💬 Komunikasi </span> <span class="px-4 py-2 bg-white rounded-full text-[#5a6b5d] font-medium border border-[#d4ddd0] hover:border-[#8fa38f] hover:bg-[#e8ede5] transition-all cursor-default"> 🎨 Kreatif </span> <span class="px-4 py-2 bg-white rounded-full text-[#5a6b5d] font-medium border border-[#d4ddd0] hover:border-[#8fa38f] hover:bg-[#e8ede5] transition-all cursor-default"> 🤝 Kerja Sama Tim </span> <span class="px-4 py-2 bg-white rounded-full text-[#5a6b5d] font-medium border border-[#d4ddd0] hover:border-[#8fa38f] hover:bg-[#e8ede5] transition-all cursor-default"> ⏰ Manajemen Waktu </span>
+        </div>
+       </div>
       </div>
      </div>
     </div>
-   </div>
-  </section><!-- Weather Widget -->
-  <section class="py-8">
-   <div class="container mx-auto px-4 sm:px-6">
-    <div id="weather-widget" class="glass-effect rounded-2xl p-6 max-w-md mx-auto text-center">
-     <div class="flex items-center justify-center space-x-4 mb-4">
-      <svg class="w-12 h-12" fill="currentColor" viewbox="0 0 24 24"><circle cx="12" cy="12" r="5" /> <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1" />
-      </svg>
+   </section><!-- Portfolio Section -->
+   <section id="portfolio" class="py-20 gradient-sage section">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <p class="text-[#6b7c6e] font-medium mb-2">Karya Saya</p>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#3d4a3f]">Portofolio</h2>
+      <div class="w-20 h-1 bg-[#6b7c6e] mx-auto mt-4 rounded-full"></div>
+     </div>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"><!-- Portfolio Item 1 -->
+      <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg group">
+       <div class="aspect-video bg-gradient-to-br from-[#8fa38f] to-[#6b7c6e] flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"><span class="text-white font-medium">Lihat Detail</span>
+        </div>
+        <svg class="w-16 h-16 text-white/80" fill="currentColor" viewbox="0 0 24 24"><path d="M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.20-1.10-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z" />
+        </svg>
+       </div>
+       <div class="p-6">
+        <h3 class="font-display text-xl font-semibold text-[#3d4a3f] mb-2">Kreasi Masakan Rumahan</h3>
+        <p class="text-[#5a6b5d] text-sm mb-4">Berbagai resep masakan tradisional Indonesia yang dimodifikasi dengan sentuhan modern.</p>
+        <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-[#e8ede5] text-[#6b7c6e] text-xs rounded-full">Masakan</span> <span class="px-3 py-1 bg-[#e8ede5] text-[#6b7c6e] text-xs rounded-full">Indonesia</span>
+        </div>
+       </div>
+      </div><!-- Portfolio Item 2 -->
+      <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg group">
+       <div class="aspect-video bg-gradient-to-br from-[#a8b5a0] to-[#8fa38f] flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"><span class="text-white font-medium">Lihat Detail</span>
+        </div>
+        <svg class="w-16 h-16 text-white/80" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C8.43 2 5.23 3.54 3.01 6L12 22l8.99-16C18.78 3.55 15.57 2 12 2zM7 7c0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2-2-.9-2-2zm5 8l-4-4 4-4 4 4-4 4z" />
+        </svg>
+       </div>
+       <div class="p-6">
+        <h3 class="font-display text-xl font-semibold text-[#3d4a3f] mb-2">Baking &amp; Pastry</h3>
+        <p class="text-[#5a6b5d] text-sm mb-4">Koleksi kue dan pastry buatan sendiri, dari cookies hingga cake dekorasi.</p>
+        <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-[#e8ede5] text-[#6b7c6e] text-xs rounded-full">Baking</span> <span class="px-3 py-1 bg-[#e8ede5] text-[#6b7c6e] text-xs rounded-full">Dessert</span>
+        </div>
+       </div>
+      </div><!-- Portfolio Item 3 -->
+      <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg group">
+       <div class="aspect-video bg-gradient-to-br from-[#c5d1c0] to-[#a8b5a0] flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"><span class="text-white font-medium">Lihat Detail</span>
+        </div>
+        <svg class="w-16 h-16 text-white/80" fill="currentColor" viewbox="0 0 24 24"><path d="M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.46L23 5.05l-5 2V1h-1.97v6.05l-4.03-2V1H10v6.05l-5-2 1.65 16.48c.1.82.79 1.46 1.63 1.46h1.66V17h8.12v5.99z" />
+        </svg>
+       </div>
+       <div class="p-6">
+        <h3 class="font-display text-xl font-semibold text-[#3d4a3f] mb-2">Kegiatan PMR</h3>
+        <p class="text-[#5a6b5d] text-sm mb-4">Dokumentasi kegiatan organisasi PMR dan pengalaman sebagai panitia.</p>
+        <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-[#e8ede5] text-[#6b7c6e] text-xs rounded-full">Organisasi</span> <span class="px-3 py-1 bg-[#e8ede5] text-[#6b7c6e] text-xs rounded-full">PMR</span>
+        </div>
+       </div>
+      </div>
+     </div><!-- Coming Soon Note -->
+     <div class="mt-12 text-center">
+      <p class="text-[#6b7c6e] italic">✨ Lebih banyak karya akan segera ditambahkan...</p>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="py-20 bg-white section">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <p class="text-[#8fa38f] font-medium mb-2">Hubungi Saya</p>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#3d4a3f]">Kontak</h2>
+      <div class="w-20 h-1 bg-[#8fa38f] mx-auto mt-4 rounded-full"></div>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-12"><!-- Contact Info -->
+      <div class="space-y-6">
+       <h3 class="font-display text-2xl font-semibold text-[#3d4a3f] mb-6">Mari Terhubung! 🌿</h3>
+       <p class="text-[#5a6b5d] mb-8">Jangan ragu untuk menghubungi saya jika ada pertanyaan atau ingin berkolaborasi. Saya senang bisa terhubung dengan Anda!</p>
+       <div class="space-y-4"><!-- Email --> <a href="mailto:bungaagustina1208@gmail.com" class="card-hover flex items-center gap-4 p-4 bg-[#f5f7f4] rounded-xl group">
+         <div class="w-12 h-12 gradient-sage-dark rounded-full flex items-center justify-center text-white text-xl group-hover:scale-110 transition-transform">
+          📧
+         </div>
+         <div>
+          <p class="text-sm text-[#8fa38f]">Email</p>
+          <p class="text-[#3d4a3f] font-medium">bungaagustina1208@gmail.com</p>
+         </div></a> <!-- WhatsApp --> <a href="https://wa.me/6282219707341" target="_blank" rel="noopener noreferrer" class="card-hover flex items-center gap-4 p-4 bg-[#f5f7f4] rounded-xl group">
+         <div class="w-12 h-12 gradient-sage-dark rounded-full flex items-center justify-center text-white text-xl group-hover:scale-110 transition-transform">
+          📱
+         </div>
+         <div>
+          <p class="text-sm text-[#8fa38f]">WhatsApp</p>
+          <p class="text-[#3d4a3f] font-medium">+62 822-1970-7341</p>
+         </div></a> <!-- Instagram --> <a href="https://instagram.com/moraarxlyna_" target="_blank" rel="noopener noreferrer" class="card-hover flex items-center gap-4 p-4 bg-[#f5f7f4] rounded-xl group">
+         <div class="w-12 h-12 gradient-sage-dark rounded-full flex items-center justify-center text-white text-xl group-hover:scale-110 transition-transform">
+          📸
+         </div>
+         <div>
+          <p class="text-sm text-[#8fa38f]">Instagram</p>
+          <p class="text-[#3d4a3f] font-medium">@moraarxlyna_</p>
+         </div></a>
+       </div>
+      </div><!-- Contact Form -->
+      <div class="card-hover bg-[#f5f7f4] rounded-2xl p-6 sm:p-8">
+       <h3 class="font-display text-xl font-semibold text-[#3d4a3f] mb-6">Kirim Pesan 💌</h3>
+       <form id="contact-form" class="space-y-4">
+        <div><label for="name" class="block text-sm font-medium text-[#5a6b5d] mb-2">Nama</label> <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-xl border border-[#d4ddd0] focus:border-[#8fa38f] focus:ring-2 focus:ring-[#8fa38f]/20 outline-none transition-all bg-white" placeholder="Nama Anda">
+        </div>
+        <div><label for="email" class="block text-sm font-medium text-[#5a6b5d] mb-2">Email</label> <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-xl border border-[#d4ddd0] focus:border-[#8fa38f] focus:ring-2 focus:ring-[#8fa38f]/20 outline-none transition-all bg-white" placeholder="email@contoh.com">
+        </div>
+        <div><label for="message" class="block text-sm font-medium text-[#5a6b5d] mb-2">Pesan</label> <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 rounded-xl border border-[#d4ddd0] focus:border-[#8fa38f] focus:ring-2 focus:ring-[#8fa38f]/20 outline-none transition-all bg-white resize-none" placeholder="Tulis pesan Anda..."></textarea>
+        </div><button type="submit" class="w-full py-4 gradient-sage-dark text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-[#6b7c6e]/30 transition-all duration-300 transform hover:-translate-y-1"> Kirim Pesan 🚀 </button>
+       </form>
+       <div id="form-success" class="hidden mt-4 p-4 bg-[#8fa38f]/20 rounded-xl text-center">
+        <p class="text-[#5a6b5d]">✅ Terima kasih! Pesan Anda telah terkirim.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="bg-[#3d4a3f] text-white py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-8"><!-- Brand -->
       <div>
-       <div class="text-3xl font-bold">
-        28°C
+       <h3 class="font-display text-2xl font-bold mb-4">Bunga<span class="text-[#a8b5a0]">.</span></h3>
+       <p class="text-[#a8b5a0] text-sm">Pelajar SMAN 1 Subang yang passionate dalam memasak dan baking.</p>
+      </div><!-- Quick Links -->
+      <div>
+       <h4 class="font-semibold mb-4">Menu</h4>
+       <div class="space-y-2"><a href="#home" class="block text-[#a8b5a0] hover:text-white transition-colors">Home</a> <a href="#about" class="block text-[#a8b5a0] hover:text-white transition-colors">About</a> <a href="#portfolio" class="block text-[#a8b5a0] hover:text-white transition-colors">Portfolio</a> <a href="#contact" class="block text-[#a8b5a0] hover:text-white transition-colors">Contact</a>
        </div>
-       <div class="opacity-70">
-        Cerah
+      </div><!-- Social -->
+      <div>
+       <h4 class="font-semibold mb-4">Media Sosial</h4>
+       <div class="flex gap-4"><a href="https://instagram.com/moraarxlyna_" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-[#5a6b5d] rounded-full flex items-center justify-center hover:bg-[#8fa38f] transition-colors">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+         </svg></a> <a href="mailto:bungaagustina1208@gmail.com" class="w-10 h-10 bg-[#5a6b5d] rounded-full flex items-center justify-center hover:bg-[#8fa38f] transition-colors">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+         </svg></a> <a href="https://wa.me/6282219707341" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-[#5a6b5d] rounded-full flex items-center justify-center hover:bg-[#8fa38f] transition-colors">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+         </svg></a>
        </div>
       </div>
-     </div>
-     <div class="text-sm opacity-70">
-      Kondisi Cuaca Terkini - Update 10 menit lalu
-     </div>
-    </div>
-   </div>
-  </section><!-- Destinations Section -->
-  <section id="destinations" class="py-20">
-   <div class="container mx-auto px-4 sm:px-6">
-    <div class="text-center mb-12 animate-fade-in">
-     <h2 class="text-4xl md:text-5xl font-bold mb-4">Destinasi Populer</h2>
-     <p class="text-xl opacity-70">Pilih kategori sesuai minat Anda</p>
-    </div><!-- Filter Categories -->
-    <div class="flex flex-wrap justify-center gap-3 mb-12"><button class="filter-btn active px-6 py-3 rounded-full font-semibold transition-all" data-category="all"> Semua </button> <button class="filter-btn px-6 py-3 rounded-full font-semibold transition-all" data-category="beach"> 🏖️ Pantai </button> <button class="filter-btn px-6 py-3 rounded-full font-semibold transition-all" data-category="mountain"> ⛰️ Gunung </button> <button class="filter-btn px-6 py-3 rounded-full font-semibold transition-all" data-category="culture"> 🏛️ Budaya </button> <button class="filter-btn px-6 py-3 rounded-full font-semibold transition-all" data-category="culinary"> 🍜 Kuliner </button>
-    </div><!-- Destination Cards -->
-    <div id="destination-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Cards will be generated dynamically -->
-    </div>
-   </div>
-  </section><!-- Gallery Section -->
-  <section id="gallery" class="py-20">
-   <div class="container mx-auto px-4 sm:px-6">
-    <div class="text-center mb-12 animate-fade-in">
-     <h2 class="text-4xl md:text-5xl font-bold mb-4">Galeri Moment</h2>
-     <p class="text-xl opacity-70">Abadikan pengalaman tak terlupakan</p>
-    </div>
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"><!-- Gallery items will be here -->
-     <div class="aspect-square rounded-2xl overflow-hidden cursor-pointer hover:scale-105 transition-transform">
-      <div class="w-full h-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
-       <svg class="w-16 h-16 text-white opacity-70" fill="currentColor" viewbox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" />
-       </svg>
-      </div>
-     </div>
-     <div class="aspect-square rounded-2xl overflow-hidden cursor-pointer hover:scale-105 transition-transform">
-      <div class="w-full h-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
-       <svg class="w-16 h-16 text-white opacity-70" fill="currentColor" viewbox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" />
-       </svg>
-      </div>
-     </div>
-     <div class="aspect-square rounded-2xl overflow-hidden cursor-pointer hover:scale-105 transition-transform">
-      <div class="w-full h-full bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
-       <svg class="w-16 h-16 text-white opacity-70" fill="currentColor" viewbox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" />
-       </svg>
-      </div>
-     </div>
-     <div class="aspect-square rounded-2xl overflow-hidden cursor-pointer hover:scale-105 transition-transform">
-      <div class="w-full h-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
-       <svg class="w-16 h-16 text-white opacity-70" fill="currentColor" viewbox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" />
-       </svg>
-      </div>
+     </div><!-- Copyright -->
+     <div class="pt-8 border-t border-[#5a6b5d] text-center">
+      <p class="text-[#a8b5a0] text-sm">© 2025 Bunga Agustina Sukmalasari. Made with 💚 and passion.</p>
      </div>
     </div>
-   </div>
-  </section><!-- Events Section -->
-  <section id="events" class="py-20">
-   <div class="container mx-auto px-4 sm:px-6">
-    <div class="text-center mb-12 animate-fade-in">
-     <h2 class="text-4xl md:text-5xl font-bold mb-4">Event &amp; Kegiatan</h2>
-     <p class="text-xl opacity-70">Jangan lewatkan event menarik mendatang</p>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-     <div class="glass-effect rounded-2xl p-6 hover:scale-105 transition-transform">
-      <div class="w-full h-48 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl mb-4 flex items-center justify-center">
-       <svg class="w-16 h-16 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z" />
-       </svg>
-      </div>
-      <div class="text-sm opacity-70 mb-2">
-       15 Desember 2024
-      </div>
-      <h3 class="text-xl font-bold mb-2">Festival Budaya Lokal</h3>
-      <p class="opacity-70 mb-4">Rayakan kekayaan budaya nusantara bersama kami</p><button class="w-full py-2 rounded-lg font-semibold transition-all hover:opacity-80" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"> Detail Event </button>
-     </div>
-     <div class="glass-effect rounded-2xl p-6 hover:scale-105 transition-transform">
-      <div class="w-full h-48 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl mb-4 flex items-center justify-center">
-       <svg class="w-16 h-16 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z" />
-       </svg>
-      </div>
-      <div class="text-sm opacity-70 mb-2">
-       20 Desember 2024
-      </div>
-      <h3 class="text-xl font-bold mb-2">Tour Kuliner Nusantara</h3>
-      <p class="opacity-70 mb-4">Jelajahi cita rasa autentik dari berbagai daerah</p><button class="w-full py-2 rounded-lg font-semibold transition-all hover:opacity-80" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"> Detail Event </button>
-     </div>
-     <div class="glass-effect rounded-2xl p-6 hover:scale-105 transition-transform">
-      <div class="w-full h-48 bg-gradient-to-br from-green-500 to-emerald-500 rounded-xl mb-4 flex items-center justify-center">
-       <svg class="w-16 h-16 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z" />
-       </svg>
-      </div>
-      <div class="text-sm opacity-70 mb-2">
-       25 Desember 2024
-      </div>
-      <h3 class="text-xl font-bold mb-2">Hiking Challenge</h3>
-      <p class="opacity-70 mb-4">Tantang diri Anda di puncak tertinggi</p><button class="w-full py-2 rounded-lg font-semibold transition-all hover:opacity-80" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"> Detail Event </button>
-     </div>
-    </div>
-   </div>
-  </section><!-- Testimonials Carousel -->
-  <section class="py-20">
-   <div class="container mx-auto px-4 sm:px-6">
-    <div class="text-center mb-12 animate-fade-in">
-     <h2 class="text-4xl md:text-5xl font-bold mb-4">Testimoni Pengunjung</h2>
-     <p class="text-xl opacity-70">Apa kata mereka tentang pengalaman bersama kami</p>
-    </div>
-    <div id="testimonial-carousel" class="relative max-w-4xl mx-auto">
-     <div class="glass-effect rounded-2xl p-8 text-center">
-      <div class="flex justify-center mb-4">
-       <svg class="w-8 h-8" fill="currentColor" viewbox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-       </svg>
-       <svg class="w-8 h-8" fill="currentColor" viewbox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-       </svg>
-       <svg class="w-8 h-8" fill="currentColor" viewbox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-       </svg>
-       <svg class="w-8 h-8" fill="currentColor" viewbox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-       </svg>
-       <svg class="w-8 h-8" fill="currentColor" viewbox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-       </svg>
-      </div>
-      <p id="testimonial-text" class="text-xl mb-6 italic">"Pengalaman luar biasa! Tour guide sangat profesional dan destinasinya memukau. Highly recommended!"</p>
-      <div class="font-bold text-lg" id="testimonial-name">
-       Sarah Wijaya
-      </div>
-      <div class="opacity-70" id="testimonial-location">
-       Jakarta, Indonesia
-      </div>
-     </div>
-     <div class="flex justify-center mt-6 space-x-2"><button class="carousel-dot w-3 h-3 rounded-full transition-all active"></button> <button class="carousel-dot w-3 h-3 rounded-full transition-all"></button> <button class="carousel-dot w-3 h-3 rounded-full transition-all"></button>
-     </div>
-    </div>
-   </div>
-  </section><!-- Blog Section -->
-  <section id="blog" class="py-20">
-   <div class="container mx-auto px-4 sm:px-6">
-    <div class="text-center mb-12 animate-fade-in">
-     <h2 class="text-4xl md:text-5xl font-bold mb-4">Artikel &amp; Tips Wisata</h2>
-     <p class="text-xl opacity-70">Panduan lengkap untuk petualangan Anda</p>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-     <article class="glass-effect rounded-2xl overflow-hidden hover:scale-105 transition-transform">
-      <div class="h-48 bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
-       <svg class="w-16 h-16 text-white opacity-70" fill="currentColor" viewbox="0 0 24 24"><path d="M19 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 16H5V4h14v14z" />
-       </svg>
-      </div>
-      <div class="p-6">
-       <div class="text-sm opacity-70 mb-2">
-        10 Desember 2024
-       </div>
-       <h3 class="text-xl font-bold mb-3">10 Tips Wisata Hemat Budget</h3>
-       <p class="opacity-70 mb-4">Jelajahi Indonesia tanpa menguras kantong dengan tips praktis ini</p><a href="#" class="inline-flex items-center font-semibold hover:opacity-70 transition-opacity"> Baca Selengkapnya 
-        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-        </svg></a>
-      </div>
-     </article>
-     <article class="glass-effect rounded-2xl overflow-hidden hover:scale-105 transition-transform">
-      <div class="h-48 bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
-       <svg class="w-16 h-16 text-white opacity-70" fill="currentColor" viewbox="0 0 24 24"><path d="M19 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 16H5V4h14v14z" />
-       </svg>
-      </div>
-      <div class="p-6">
-       <div class="text-sm opacity-70 mb-2">
-        8 Desember 2024
-       </div>
-       <h3 class="text-xl font-bold mb-3">Destinasi Tersembunyi di Jawa</h3>
-       <p class="opacity-70 mb-4">Temukan tempat-tempat indah yang jarang dikunjungi wisatawan</p><a href="#" class="inline-flex items-center font-semibold hover:opacity-70 transition-opacity"> Baca Selengkapnya 
-        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-        </svg></a>
-      </div>
-     </article>
-     <article class="glass-effect rounded-2xl overflow-hidden hover:scale-105 transition-transform">
-      <div class="h-48 bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
-       <svg class="w-16 h-16 text-white opacity-70" fill="currentColor" viewbox="0 0 24 24"><path d="M19 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 16H5V4h14v14z" />
-       </svg>
-      </div>
-      <div class="p-6">
-       <div class="text-sm opacity-70 mb-2">
-        5 Desember 2024
-       </div>
-       <h3 class="text-xl font-bold mb-3">Panduan Foto Travel Instagramable</h3>
-       <p class="opacity-70 mb-4">Dapatkan foto sempurna untuk feed Instagram Anda</p><a href="#" class="inline-flex items-center font-semibold hover:opacity-70 transition-opacity"> Baca Selengkapnya 
-        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-        </svg></a>
-      </div>
-     </article>
-    </div>
-   </div>
-  </section><!-- Contact & Reservation Form -->
-  <section id="contact" class="py-20">
-   <div class="container mx-auto px-4 sm:px-6">
-    <div class="text-center mb-12 animate-fade-in">
-     <h2 id="contact-title" class="text-4xl md:text-5xl font-bold mb-4">Hubungi Kami</h2>
-     <p class="text-xl opacity-70">Kami siap membantu perencanaan wisata Anda</p>
-    </div>
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto"><!-- Contact Form -->
-     <div class="glass-effect rounded-2xl p-8">
-      <h3 class="text-2xl font-bold mb-6">Formulir Kontak</h3>
-      <form id="contact-form">
-       <div class="mb-4"><label for="contact-name" class="block mb-2 font-semibold">Nama Lengkap</label> <input type="text" id="contact-name" required class="w-full px-4 py-3 rounded-lg border-2 transition-colors" placeholder="Masukkan nama Anda">
-       </div>
-       <div class="mb-4"><label for="contact-email" class="block mb-2 font-semibold">Email</label> <input type="email" id="contact-email" required class="w-full px-4 py-3 rounded-lg border-2 transition-colors" placeholder="nama@email.com">
-       </div>
-       <div class="mb-4"><label for="contact-message" class="block mb-2 font-semibold">Pesan</label> <textarea id="contact-message" required rows="4" class="w-full px-4 py-3 rounded-lg border-2 transition-colors" placeholder="Tulis pesan Anda di sini"></textarea>
-       </div><button type="submit" id="contact-submit-btn" class="w-full py-3 rounded-lg font-semibold text-white shadow-lg hover:shadow-xl transition-all hover:scale-105"> Kirim Pesan </button>
-       <div id="contact-status" class="mt-4 text-center font-semibold hidden"></div>
-      </form>
-     </div><!-- Reservation Form -->
-     <div class="glass-effect rounded-2xl p-8">
-      <h3 class="text-2xl font-bold mb-6">Form Reservasi</h3>
-      <form id="reservation-form">
-       <div class="mb-4"><label for="reservation-name" class="block mb-2 font-semibold">Nama Lengkap</label> <input type="text" id="reservation-name" required class="w-full px-4 py-3 rounded-lg border-2 transition-colors" placeholder="Masukkan nama Anda">
-       </div>
-       <div class="mb-4"><label for="reservation-email" class="block mb-2 font-semibold">Email</label> <input type="email" id="reservation-email" required class="w-full px-4 py-3 rounded-lg border-2 transition-colors" placeholder="nama@email.com">
-       </div>
-       <div class="mb-4"><label for="reservation-destination" class="block mb-2 font-semibold">Pilih Destinasi</label> <select id="reservation-destination" required class="w-full px-4 py-3 rounded-lg border-2 transition-colors"> <option value="">Pilih destinasi</option> <option value="Pantai Kuta">Pantai Kuta</option> <option value="Gunung Bromo">Gunung Bromo</option> <option value="Candi Borobudur">Candi Borobudur</option> <option value="Raja Ampat">Raja Ampat</option> </select>
-       </div>
-       <div class="mb-4"><label for="reservation-date" class="block mb-2 font-semibold">Tanggal Kunjungan</label> <input type="date" id="reservation-date" required class="w-full px-4 py-3 rounded-lg border-2 transition-colors">
-       </div>
-       <div class="mb-4"><label for="reservation-guests" class="block mb-2 font-semibold">Jumlah Tamu</label> <input type="number" id="reservation-guests" min="1" required class="w-full px-4 py-3 rounded-lg border-2 transition-colors" placeholder="1">
-       </div><button type="submit" id="reservation-submit-btn" class="w-full py-3 rounded-lg font-semibold text-white shadow-lg hover:shadow-xl transition-all hover:scale-105"> Buat Reservasi </button>
-       <div id="reservation-status" class="mt-4 text-center font-semibold hidden"></div>
-      </form>
-     </div>
-    </div><!-- Map Integration -->
-    <div class="mt-12 glass-effect rounded-2xl p-8 max-w-4xl mx-auto">
-     <h3 class="text-2xl font-bold mb-6 text-center">Lokasi Kantor Kami</h3>
-     <div class="bg-gradient-to-br from-purple-500 to-blue-500 rounded-xl h-96 flex items-center justify-center">
-      <div class="text-center text-white">
-       <svg class="w-16 h-16 mx-auto mb-4" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-       </svg>
-       <p class="text-xl font-semibold">Jl. Wisata No. 123, Jakarta Selatan</p>
-       <p class="opacity-90">Indonesia, 12345</p>
-      </div>
-     </div>
-    </div>
-   </div>
-  </section><!-- Rating & Feedback Form -->
-  <section class="py-20">
-   <div class="container mx-auto px-4 sm:px-6">
-    <div class="text-center mb-12 animate-fade-in">
-     <h2 class="text-4xl md:text-5xl font-bold mb-4">Berikan Penilaian Anda</h2>
-     <p class="text-xl opacity-70">Feedback Anda sangat berharga bagi kami</p>
-    </div>
-    <div class="max-w-2xl mx-auto glass-effect rounded-2xl p-8">
-     <form id="rating-form">
-      <div class="mb-6"><label class="block mb-3 font-semibold text-center">Rating Pengalaman Anda</label>
-       <div class="flex justify-center space-x-2"><button type="button" class="rating-star w-12 h-12 transition-all hover:scale-110" data-rating="1">
-         <svg class="w-full h-full" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-width="2" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-         </svg></button> <button type="button" class="rating-star w-12 h-12 transition-all hover:scale-110" data-rating="2">
-         <svg class="w-full h-full" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-width="2" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-         </svg></button> <button type="button" class="rating-star w-12 h-12 transition-all hover:scale-110" data-rating="3">
-         <svg class="w-full h-full" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-width="2" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-         </svg></button> <button type="button" class="rating-star w-12 h-12 transition-all hover:scale-110" data-rating="4">
-         <svg class="w-full h-full" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-width="2" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-         </svg></button> <button type="button" class="rating-star w-12 h-12 transition-all hover:scale-110" data-rating="5">
-         <svg class="w-full h-full" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-width="2" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-         </svg></button>
-       </div><input type="hidden" id="rating-value" required>
-      </div>
-      <div class="mb-4"><label for="feedback-name" class="block mb-2 font-semibold">Nama</label> <input type="text" id="feedback-name" required class="w-full px-4 py-3 rounded-lg border-2 transition-colors" placeholder="Nama Anda">
-      </div>
-      <div class="mb-4"><label for="feedback-email" class="block mb-2 font-semibold">Email</label> <input type="email" id="feedback-email" required class="w-full px-4 py-3 rounded-lg border-2 transition-colors" placeholder="email@example.com">
-      </div>
-      <div class="mb-4"><label for="feedback-message" class="block mb-2 font-semibold">Saran &amp; Penilaian</label> <textarea id="feedback-message" required rows="4" class="w-full px-4 py-3 rounded-lg border-2 transition-colors" placeholder="Bagikan pengalaman dan saran Anda"></textarea>
-      </div><button type="submit" id="feedback-submit-btn" class="w-full py-3 rounded-lg font-semibold text-white shadow-lg hover:shadow-xl transition-all hover:scale-105"> Kirim Feedback </button>
-      <div id="feedback-status" class="mt-4 text-center font-semibold hidden"></div>
-     </form>
-    </div>
-   </div>
-  </section><!-- Footer -->
-  <footer class="py-12 border-t-2">
-   <div class="container mx-auto px-4 sm:px-6">
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-     <div>
-      <div class="flex items-center space-x-2 mb-4">
-       <svg class="w-8 h-8" viewbox="0 0 50 50" fill="none"><circle cx="25" cy="25" r="23" stroke="currentColor" stroke-width="2" /> <path d="M25 15 L30 25 L25 35 L20 25 Z" fill="currentColor" />
-       </svg><span class="text-xl font-bold">Bite Me</span>
-      </div>
-      <p class="opacity-70 mb-4">Platform wisata lokal premium untuk pengalaman tak terlupakan di Indonesia</p>
-      <div class="flex space-x-3"><a href="#" class="w-10 h-10 rounded-full glass-effect flex items-center justify-center hover:scale-110 transition-transform">
-        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-        </svg></a> <a href="#" class="w-10 h-10 rounded-full glass-effect flex items-center justify-center hover:scale-110 transition-transform">
-        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-        </svg></a> <a href="#" class="w-10 h-10 rounded-full glass-effect flex items-center justify-center hover:scale-110 transition-transform">
-        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
-        </svg></a>
-      </div>
-     </div>
-     <div>
-      <h4 class="font-bold text-lg mb-4">Destinasi</h4>
-      <ul class="space-y-2 opacity-70">
-       <li><a href="#" class="hover:opacity-100 transition-opacity">Pantai</a></li>
-       <li><a href="#" class="hover:opacity-100 transition-opacity">Gunung</a></li>
-       <li><a href="#" class="hover:opacity-100 transition-opacity">Budaya</a></li>
-       <li><a href="#" class="hover:opacity-100 transition-opacity">Kuliner</a></li>
-      </ul>
-     </div>
-     <div>
-      <h4 class="font-bold text-lg mb-4">Layanan</h4>
-      <ul class="space-y-2 opacity-70">
-       <li><a href="#" class="hover:opacity-100 transition-opacity">Tour Guide</a></li>
-       <li><a href="#" class="hover:opacity-100 transition-opacity">Paket Wisata</a></li>
-       <li><a href="#" class="hover:opacity-100 transition-opacity">Reservasi</a></li>
-       <li><a href="#" class="hover:opacity-100 transition-opacity">Virtual Tour</a></li>
-      </ul>
-     </div>
-     <div>
-      <h4 class="font-bold text-lg mb-4">Kontak</h4>
-      <ul class="space-y-2 opacity-70">
-       <li>📧 info@biteme.travel</li>
-       <li>📱 +62 812-3456-7890</li>
-       <li>📍 Jakarta, Indonesia</li>
-      </ul>
-     </div>
-    </div>
-    <div class="border-t-2 pt-8 text-center">
-     <p id="footer-text" class="opacity-70">© 2024 Bite Me Tourism. All rights reserved.</p>
-    </div>
-   </div>
-  </footer><!-- Chatbot --> <button id="chatbot-toggle" class="fixed bottom-6 right-6 w-16 h-16 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-all z-50">
-   <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z" />
-   </svg></button>
-  <div id="chatbot-window" class="fixed bottom-24 right-6 w-80 sm:w-96 rounded-2xl shadow-2xl overflow-hidden z-50 hidden">
-   <div class="p-4 flex items-center justify-between" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-    <div class="flex items-center space-x-3">
-     <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center">
-      <svg class="w-6 h-6 text-purple-600" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" />
-      </svg>
-     </div>
-     <div class="text-white">
-      <div class="font-bold">
-       Travel Assistant
-      </div>
-      <div class="text-sm opacity-90">
-       Online
-      </div>
-     </div>
-    </div><button id="chatbot-close" class="text-white hover:opacity-70 transition-opacity">
-     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-     </svg></button>
-   </div>
-   <div id="chatbot-messages" class="h-96 overflow-y-auto p-4 space-y-3">
-    <div class="flex items-start space-x-2">
-     <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex-shrink-0"></div>
-     <div class="glass-effect rounded-2xl rounded-tl-none px-4 py-2 max-w-xs">
-      <p>Halo! Saya asisten wisata virtual Anda. Ada yang bisa saya bantu?</p>
-     </div>
-    </div>
-   </div>
-   <div class="p-4 border-t-2">
-    <div class="flex items-center space-x-2"><input type="text" id="chatbot-input" placeholder="Ketik pesan..." class="flex-1 px-4 py-2 rounded-full border-2 transition-colors"> <button id="chatbot-send" class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-all" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-      <svg class="w-5 h-5 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
-      </svg></button>
-    </div>
-   </div>
+   </footer>
   </div>
   <script>
+    // Default configuration
     const defaultConfig = {
-      background_color: "#0f172a",
-      surface_color: "#1e293b",
-      text_color: "#f1f5f9",
-      primary_action_color: "#8b5cf6",
-      secondary_action_color: "#6366f1",
-      font_family: "system-ui",
-      font_size: 16,
-      hero_title: "Temukan Keindahan Tersembunyi",
-      hero_subtitle: "Jelajahi destinasi wisata lokal terbaik dengan pengalaman premium",
-      about_title: "Tentang Bite Me",
-      about_description: "Platform wisata lokal terpercaya",
-      contact_title: "Hubungi Kami",
-      footer_text: "© 2024 Bite Me Tourism. All rights reserved."
+      hero_title: 'Bunga Agustina Sukmalasari',
+      hero_tagline: 'Pelajar SMAN 1 Subang',
+      about_intro: 'Nama saya Bunga Agustina Sukmalasari, saya adalah seorang siswi kelas 12 yang memiliki passion dalam memasak dan baking.',
+      background_color: '#f5f7f4',
+      surface_color: '#ffffff',
+      text_color: '#3d4a3f',
+      primary_action_color: '#6b7c6e',
+      secondary_action_color: '#8fa38f'
     };
 
-    let currentLanguage = 'id';
-    let isDarkMode = true;
-    let selectedRating = 0;
-    let allRecords = [];
-    let currentTestimonialIndex = 0;
-    
-    const destinations = [
-      { id: 1, name: "Pantai Kuta", category: "beach", rating: 4.8, location: "Bali" },
-      { id: 2, name: "Gunung Bromo", category: "mountain", rating: 4.9, location: "Jawa Timur" },
-      { id: 3, name: "Candi Borobudur", category: "culture", rating: 5.0, location: "Jawa Tengah" },
-      { id: 4, name: "Warung Nasi Padang", category: "culinary", rating: 4.7, location: "Jakarta" },
-      { id: 5, name: "Raja Ampat", category: "beach", rating: 5.0, location: "Papua Barat" },
-      { id: 6, name: "Kawah Ijen", category: "mountain", rating: 4.8, location: "Jawa Timur" }
-    ];
-    
-    const testimonials = [
-      { text: "Pengalaman luar biasa! Tour guide sangat profesional dan destinasinya memukau. Highly recommended!", name: "Sarah Wijaya", location: "Jakarta, Indonesia" },
-      { text: "Website yang sangat membantu dalam merencanakan liburan. Fitur virtual tour-nya keren banget!", name: "Budi Santoso", location: "Bandung, Indonesia" },
-      { text: "Pelayanan customer service yang responsif dan ramah. Destinasi yang direkomendasikan sesuai budget!", name: "Dewi Lestari", location: "Surabaya, Indonesia" }
-    ];
+    let config = { ...defaultConfig };
 
-    const translations = {
-      id: {
-        home: "Beranda",
-        destinations: "Destinasi",
-        gallery: "Galeri",
-        events: "Event",
-        blog: "Blog",
-        contact: "Kontak",
-        search: "Cari destinasi impian Anda...",
-        explore: "Mulai Jelajah",
-        virtualTour: "Virtual Tour 360°"
-      },
-      en: {
-        home: "Home",
-        destinations: "Destinations",
-        gallery: "Gallery",
-        events: "Events",
-        blog: "Blog",
-        contact: "Contact",
-        search: "Search your dream destination...",
-        explore: "Start Exploring",
-        virtualTour: "Virtual Tour 360°"
-      }
-    };
-
-    const dataHandler = {
-      onDataChanged(data) {
-        allRecords = data;
-      }
-    };
-
-    async function onConfigChange(config) {
-      const backgroundColor = config.background_color || defaultConfig.background_color;
-      const surfaceColor = config.surface_color || defaultConfig.surface_color;
-      const textColor = config.text_color || defaultConfig.text_color;
-      const primaryActionColor = config.primary_action_color || defaultConfig.primary_action_color;
-      const secondaryActionColor = config.secondary_action_color || defaultConfig.secondary_action_color;
-      const fontFamily = config.font_family || defaultConfig.font_family;
-      const fontSize = config.font_size || defaultConfig.font_size;
-
-      document.body.style.backgroundColor = backgroundColor;
-      document.body.style.color = textColor;
-      document.body.style.fontFamily = `${fontFamily}, system-ui, -apple-system, sans-serif`;
-      document.body.style.fontSize = `${fontSize}px`;
-
-      const header = document.getElementById('header');
-      if (header) {
-        header.style.backgroundColor = surfaceColor;
-        header.style.color = textColor;
-      }
-
-      const logoText = document.getElementById('logo-text');
-      if (logoText) logoText.style.color = textColor;
-
-      const navLinks = document.querySelectorAll('.nav-link');
-      navLinks.forEach(link => link.style.color = textColor);
-
-      const languageSwitcher = document.getElementById('language-switcher');
-      if (languageSwitcher) {
-        languageSwitcher.style.backgroundColor = surfaceColor;
-        languageSwitcher.style.color = textColor;
-        languageSwitcher.style.borderColor = primaryActionColor;
-      }
-
-      const themeToggle = document.getElementById('theme-toggle');
-      if (themeToggle) {
-        themeToggle.style.color = textColor;
-      }
-
-      const homeSection = document.getElementById('home');
-      if (homeSection) {
-        homeSection.style.backgroundColor = backgroundColor;
-        homeSection.style.color = textColor;
-      }
-
-      const heroTitle = document.getElementById('hero-title');
-      if (heroTitle) {
-        heroTitle.textContent = config.hero_title || defaultConfig.hero_title;
-        heroTitle.style.fontSize = `${fontSize * 3}px`;
-      }
-
-      const heroSubtitle = document.getElementById('hero-subtitle');
-      if (heroSubtitle) {
-        heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
-        heroSubtitle.style.fontSize = `${fontSize * 1.25}px`;
-      }
-
-      const searchInput = document.getElementById('search-input');
-      if (searchInput) {
-        searchInput.style.color = textColor;
-        searchInput.style.backgroundColor = 'transparent';
-      }
-
-      const exploreBtn = document.getElementById('explore-btn');
-      if (exploreBtn) {
-        exploreBtn.style.backgroundColor = primaryActionColor;
-        exploreBtn.style.fontSize = `${fontSize}px`;
-      }
-
-      const virtualTourBtn = document.getElementById('virtual-tour-btn');
-      if (virtualTourBtn) {
-        virtualTourBtn.style.color = textColor;
-        virtualTourBtn.style.borderColor = secondaryActionColor;
-        virtualTourBtn.style.fontSize = `${fontSize}px`;
-      }
-
-      const contactTitle = document.getElementById('contact-title');
-      if (contactTitle) {
-        contactTitle.textContent = config.contact_title || defaultConfig.contact_title;
-        contactTitle.style.fontSize = `${fontSize * 2.5}px`;
-      }
-
-      const footerText = document.getElementById('footer-text');
-      if (footerText) {
-        footerText.textContent = config.footer_text || defaultConfig.footer_text;
-        footerText.style.fontSize = `${fontSize}px`;
-      }
-
-      const glassElements = document.querySelectorAll('.glass-effect');
-      glassElements.forEach(el => {
-        el.style.backgroundColor = `${surfaceColor}cc`;
-        el.style.color = textColor;
-      });
-
-      const allButtons = document.querySelectorAll('button:not(#theme-toggle):not(#mobile-menu-toggle):not(.rating-star):not(.carousel-dot):not(.filter-btn)');
-      allButtons.forEach(btn => {
-        if (!btn.classList.contains('filter-btn')) {
-          btn.style.backgroundColor = primaryActionColor;
-          btn.style.color = '#ffffff';
-        }
-      });
-
-      const filterBtns = document.querySelectorAll('.filter-btn');
-      filterBtns.forEach(btn => {
-        if (btn.classList.contains('active')) {
-          btn.style.backgroundColor = primaryActionColor;
-          btn.style.color = '#ffffff';
-        } else {
-          btn.style.backgroundColor = surfaceColor;
-          btn.style.color = textColor;
-          btn.style.borderColor = primaryActionColor;
-          btn.style.border = `2px solid ${primaryActionColor}`;
-        }
-      });
-
-      const allInputs = document.querySelectorAll('input, textarea, select');
-      allInputs.forEach(input => {
-        input.style.backgroundColor = surfaceColor;
-        input.style.color = textColor;
-        input.style.borderColor = primaryActionColor;
-      });
-
-      const chatbotToggle = document.getElementById('chatbot-toggle');
-      if (chatbotToggle) {
-        chatbotToggle.style.backgroundColor = primaryActionColor;
-      }
-
-      const chatbotSend = document.getElementById('chatbot-send');
-      if (chatbotSend) {
-        chatbotSend.style.backgroundColor = primaryActionColor;
-      }
-
-      const contactSubmitBtn = document.getElementById('contact-submit-btn');
-      if (contactSubmitBtn) {
-        contactSubmitBtn.style.backgroundColor = primaryActionColor;
-      }
-
-      const reservationSubmitBtn = document.getElementById('reservation-submit-btn');
-      if (reservationSubmitBtn) {
-        reservationSubmitBtn.style.backgroundColor = primaryActionColor;
-      }
-
-      const feedbackSubmitBtn = document.getElementById('feedback-submit-btn');
-      if (feedbackSubmitBtn) {
-        feedbackSubmitBtn.style.backgroundColor = primaryActionColor;
-      }
-    }
-
-    async function initializeApp() {
-      if (window.elementSdk) {
-        window.elementSdk.init({
-          defaultConfig,
-          onConfigChange,
-          mapToCapabilities: (config) => ({
-            recolorables: [
-              {
-                get: () => config.background_color || defaultConfig.background_color,
-                set: (value) => {
-                  config.background_color = value;
-                  window.elementSdk.setConfig({ background_color: value });
-                }
-              },
-              {
-                get: () => config.surface_color || defaultConfig.surface_color,
-                set: (value) => {
-                  config.surface_color = value;
-                  window.elementSdk.setConfig({ surface_color: value });
-                }
-              },
-              {
-                get: () => config.text_color || defaultConfig.text_color,
-                set: (value) => {
-                  config.text_color = value;
-                  window.elementSdk.setConfig({ text_color: value });
-                }
-              },
-              {
-                get: () => config.primary_action_color || defaultConfig.primary_action_color,
-                set: (value) => {
-                  config.primary_action_color = value;
-                  window.elementSdk.setConfig({ primary_action_color: value });
-                }
-              },
-              {
-                get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
-                set: (value) => {
-                  config.secondary_action_color = value;
-                  window.elementSdk.setConfig({ secondary_action_color: value });
-                }
-              }
-            ],
-            borderables: [],
-            fontEditable: {
-              get: () => config.font_family || defaultConfig.font_family,
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          
+          // Update hero section
+          const heroTitle = document.getElementById('hero-title');
+          if (heroTitle) {
+            const nameParts = (config.hero_title || defaultConfig.hero_title).split(' ');
+            const firstName = nameParts.slice(0, 2).join(' ');
+            const lastName = nameParts.slice(2).join(' ');
+            heroTitle.innerHTML = `${firstName}<br><span class="text-[#6b7c6e]">${lastName}</span>`;
+          }
+          
+          const heroTagline = document.getElementById('hero-tagline');
+          if (heroTagline) {
+            heroTagline.textContent = config.hero_tagline || defaultConfig.hero_tagline;
+          }
+          
+          const heroIntro = document.getElementById('hero-intro');
+          if (heroIntro) {
+            heroIntro.textContent = config.about_intro || defaultConfig.about_intro;
+          }
+          
+          // Update colors
+          document.body.style.backgroundColor = config.background_color || defaultConfig.background_color;
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
               set: (value) => {
-                config.font_family = value;
-                window.elementSdk.setConfig({ font_family: value });
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
               }
             },
-            fontSizeable: {
-              get: () => config.font_size || defaultConfig.font_size,
+            {
+				get: () => config.surface_color || defaultConfig.surface_color,
               set: (value) => {
-                config.font_size = value;
-                window.elementSdk.setConfig({ font_size: value });
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
               }
             }
-          }),
-          mapToEditPanelValues: (config) => new Map([
-            ["hero_title", config.hero_title || defaultConfig.hero_title],
-            ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
-            ["about_title", config.about_title || defaultConfig.about_title],
-            ["about_description", config.about_description || defaultConfig.about_description],
-            ["contact_title", config.contact_title || defaultConfig.contact_title],
-            ["footer_text", config.footer_text || defaultConfig.footer_text]
-          ])
-        });
-      }
-
-      if (window.dataSdk) {
-        const initResult = await window.dataSdk.init(dataHandler);
-        if (!initResult.isOk) {
-          console.error("Failed to initialize data SDK");
-        }
-      }
-
-      renderDestinations('all');
-    }
-
-    document.getElementById('theme-toggle')?.addEventListener('click', () => {
-      isDarkMode = !isDarkMode;
-      document.body.classList.toggle('dark');
-      
-      const sunIcon = document.getElementById('sun-icon');
-      const moonIcon = document.getElementById('moon-icon');
-      
-      if (isDarkMode) {
-        sunIcon?.classList.add('hidden');
-        moonIcon?.classList.remove('hidden');
-      } else {
-        sunIcon?.classList.remove('hidden');
-        moonIcon?.classList.add('hidden');
-      }
-    });
-
-    document.getElementById('mobile-menu-toggle')?.addEventListener('click', () => {
-      const mobileMenu = document.getElementById('mobile-menu');
-      mobileMenu?.classList.toggle('hidden');
-    });
-
-    document.getElementById('language-switcher')?.addEventListener('change', (e) => {
-      currentLanguage = e.target.value;
-      updateLanguage();
-    });
-
-    function updateLanguage() {
-      const t = translations[currentLanguage];
-      document.querySelectorAll('.nav-link').forEach((link, index) => {
-        const keys = ['home', 'destinations', 'gallery', 'events', 'blog', 'contact'];
-        if (t[keys[index]]) link.textContent = t[keys[index]];
-      });
-      
-      const searchInput = document.getElementById('search-input');
-      if (searchInput) searchInput.placeholder = t.search;
-      
-      const exploreBtn = document.getElementById('explore-btn');
-      if (exploreBtn) exploreBtn.textContent = t.explore;
-      
-      const virtualTourBtn = document.getElementById('virtual-tour-btn');
-      if (virtualTourBtn) virtualTourBtn.textContent = t.virtualTour;
-    }
-
-    function renderDestinations(category) {
-      const grid = document.getElementById('destination-grid');
-      if (!grid) return;
-      
-      const filtered = category === 'all' ? destinations : destinations.filter(d => d.category === category);
-      
-      grid.innerHTML = filtered.map(dest => `
-        <div class="destination-card glass-effect rounded-2xl overflow-hidden">
-          <div class="h-48 bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center">
-            <svg class="w-16 h-16 text-white opacity-70" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-            </svg>
-          </div>
-          <div class="p-6">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="text-xl font-bold">${dest.name}</h3>
-              <div class="flex items-center">
-                <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
-                </svg>
-                <span class="ml-1 font-semibold">${dest.rating}</span>
-              </div>
-            </div>
-            <p class="opacity-70 mb-4">📍 ${dest.location}</p>
-            <button class="w-full py-2 rounded-lg font-semibold transition-all hover:opacity-80" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-              Lihat Detail
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        e.target.classList.add('active');
-        renderDestinations(e.target.dataset.category);
-        onConfigChange(window.elementSdk?.config || defaultConfig);
-      });
-    });
-
-    let scrollTimeout;
-    window.addEventListener('scroll', () => {
-      const header = document.getElementById('header');
-      if (window.scrollY > 50) {
-        header?.classList.add('glass-effect');
-      } else {
-        header?.classList.remove('glass-effect');
-      }
-      
-      clearTimeout(scrollTimeout);
-      scrollTimeout = setTimeout(() => {
-        const sections = document.querySelectorAll('section');
-        sections.forEach(section => {
-          const rect = section.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.75) {
-            section.querySelectorAll('.animate-fade-in').forEach(el => {
-              el.style.opacity = '1';
-            });
-          }
-        });
-      }, 100);
-    });
-
-    document.getElementById('contact-form')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      
-      if (!window.dataSdk) return;
-      
-      if (allRecords.length >= 999) {
-        showStatus('contact-status', 'Batas maksimum 999 data tercapai. Mohon hapus beberapa data terlebih dahulu.', false);
-        return;
-      }
-      
-      const submitBtn = document.getElementById('contact-submit-btn');
-      const originalText = submitBtn.textContent;
-      submitBtn.textContent = 'Mengirim...';
-      submitBtn.disabled = true;
-      
-      const name = document.getElementById('contact-name').value;
-      const email = document.getElementById('contact-email').value;
-      const message = document.getElementById('contact-message').value;
-      
-      const result = await window.dataSdk.create({
-        id: Date.now().toString(),
-        type: 'contact',
-        name,
-        email,
-        message,
-        rating: 0,
-        destination: '',
-        createdAt: new Date().toISOString()
-      });
-      
-      submitBtn.disabled = false;
-      submitBtn.textContent = originalText;
-      
-      if (result.isOk) {
-        showStatus('contact-status', 'Pesan berhasil dikirim! Kami akan segera menghubungi Anda.', true);
-        document.getElementById('contact-form').reset();
-      } else {
-        showStatus('contact-status', 'Gagal mengirim pesan. Silakan coba lagi.', false);
-      }
-    });
-
-    document.getElementById('reservation-form')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      
-      if (!window.dataSdk) return;
-      
-      if (allRecords.length >= 999) {
-        showStatus('reservation-status', 'Batas maksimum 999 data tercapai. Mohon hapus beberapa data terlebih dahulu.', false);
-        return;
-      }
-      
-      const submitBtn = document.getElementById('reservation-submit-btn');
-      const originalText = submitBtn.textContent;
-      submitBtn.textContent = 'Memproses...';
-      submitBtn.disabled = true;
-      
-      const name = document.getElementById('reservation-name').value;
-      const email = document.getElementById('reservation-email').value;
-      const destination = document.getElementById('reservation-destination').value;
-      
-      const result = await window.dataSdk.create({
-        id: Date.now().toString(),
-        type: 'reservation',
-        name,
-        email,
-        message: `Reservasi untuk ${destination}`,
-        rating: 0,
-        destination,
-        createdAt: new Date().toISOString()
-      });
-      
-      submitBtn.disabled = false;
-      submitBtn.textContent = originalText;
-      
-      if (result.isOk) {
-        showStatus('reservation-status', 'Reservasi berhasil dibuat! Kami akan mengirim konfirmasi via email.', true);
-        document.getElementById('reservation-form').reset();
-      } else {
-        showStatus('reservation-status', 'Gagal membuat reservasi. Silakan coba lagi.', false);
-      }
-    });
-
-    document.querySelectorAll('.rating-star').forEach((star, index) => {
-      star.addEventListener('click', () => {
-        selectedRating = index + 1;
-        document.getElementById('rating-value').value = selectedRating;
-        
-        document.querySelectorAll('.rating-star svg').forEach((svg, i) => {
-          if (i < selectedRating) {
-            svg.setAttribute('fill', 'currentColor');
-            svg.setAttribute('stroke', 'none');
-          } else {
-            svg.setAttribute('fill', 'none');
-            svg.setAttribute('stroke', 'currentColor');
-          }
-        });
-      });
-    });
-
-    document.getElementById('rating-form')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      
-      if (!window.dataSdk) return;
-      
-      if (selectedRating === 0) {
-        showStatus('feedback-status', 'Mohon pilih rating terlebih dahulu.', false);
-        return;
-      }
-      
-      if (allRecords.length >= 999) {
-        showStatus('feedback-status', 'Batas maksimum 999 data tercapai. Mohon hapus beberapa data terlebih dahulu.', false);
-        return;
-      }
-      
-      const submitBtn = document.getElementById('feedback-submit-btn');
-      const originalText = submitBtn.textContent;
-      submitBtn.textContent = 'Mengirim...';
-      submitBtn.disabled = true;
-      
-      const name = document.getElementById('feedback-name').value;
-      const email = document.getElementById('feedback-email').value;
-      const message = document.getElementById('feedback-message').value;
-      
-      const result = await window.dataSdk.create({
-        id: Date.now().toString(),
-        type: 'feedback',
-        name,
-        email,
-        message,
-        rating: selectedRating,
-        destination: '',
-        createdAt: new Date().toISOString()
-      });
-      
-      submitBtn.disabled = false;
-      submitBtn.textContent = originalText;
-      
-      if (result.isOk) {
-        showStatus('feedback-status', 'Terima kasih atas feedback Anda!', true);
-        document.getElementById('rating-form').reset();
-        selectedRating = 0;
-        document.querySelectorAll('.rating-star svg').forEach(svg => {
-          svg.setAttribute('fill', 'none');
-          svg.setAttribute('stroke', 'currentColor');
-        });
-      } else {
-        showStatus('feedback-status', 'Gagal mengirim feedback. Silakan coba lagi.', false);
-      }
-    });
-
-    function showStatus(elementId, message, isSuccess) {
-      const statusEl = document.getElementById(elementId);
-      if (!statusEl) return;
-      
-      statusEl.textContent = message;
-      statusEl.style.color = isSuccess ? '#10b981' : '#ef4444';
-      statusEl.classList.remove('hidden');
-      
-      setTimeout(() => {
-        statusEl.classList.add('hidden');
-      }, 5000);
-    }
-
-    document.getElementById('chatbot-toggle')?.addEventListener('click', () => {
-      document.getElementById('chatbot-window')?.classList.toggle('hidden');
-    });
-
-    document.getElementById('chatbot-close')?.addEventListener('click', () => {
-      document.getElementById('chatbot-window')?.classList.add('hidden');
-    });
-
-    document.getElementById('chatbot-send')?.addEventListener('click', sendChatMessage);
-    document.getElementById('chatbot-input')?.addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') sendChatMessage();
-    });
-
-    function sendChatMessage() {
-      const input = document.getElementById('chatbot-input');
-      const messagesContainer = document.getElementById('chatbot-messages');
-      
-      if (!input || !messagesContainer || !input.value.trim()) return;
-      
-      const userMessage = input.value.trim();
-      
-      messagesContainer.innerHTML += `
-        <div class="flex items-start justify-end space-x-2">
-          <div class="glass-effect rounded-2xl rounded-tr-none px-4 py-2 max-w-xs">
-            <p>${userMessage}</p>
-          </div>
-          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex-shrink-0"></div>
-        </div>
-      `;
-      
-      input.value = '';
-      
-      setTimeout(() => {
-        const responses = [
-          "Untuk informasi lebih lanjut tentang destinasi tersebut, silakan hubungi tim kami!",
-          "Kami memiliki paket wisata menarik untuk Anda. Mau tahu lebih detail?",
-          "Destinasi yang Anda tanyakan sangat populer! Kami bisa bantu reservasi.",
-          "Terima kasih atas pertanyaannya. Tim kami akan segera membantu Anda!"
-        ];
-        
-        const response = responses[Math.floor(Math.random() * responses.length)];
-        
-        messagesContainer.innerHTML += `
-          <div class="flex items-start space-x-2">
-            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex-shrink-0"></div>
-            <div class="glass-effect rounded-2xl rounded-tl-none px-4 py-2 max-w-xs">
-              <p>${response}</p>
-            </div>
-          </div>
-        `;
-        
-        messagesContainer.scrollTop = messagesContainer.scrollHeight;
-      }, 1000);
-      
-      messagesContainer.scrollTop = messagesContainer.scrollHeight;
-    }
-
-    function rotateTestimonial() {
-      currentTestimonialIndex = (currentTestimonialIndex + 1) % testimonials.length;
-      const testimonial = testimonials[currentTestimonialIndex];
-      
-      document.getElementById('testimonial-text').textContent = `"${testimonial.text}"`;
-      document.getElementById('testimonial-name').textContent = testimonial.name;
-      document.getElementById('testimonial-location').textContent = testimonial.location;
-      
-      document.querySelectorAll('.carousel-dot').forEach((dot, index) => {
-        if (index === currentTestimonialIndex) {
-          dot.classList.add('active');
-          dot.style.backgroundColor = window.elementSdk?.config?.primary_action_color || defaultConfig.primary_action_color;
-          dot.style.width = '32px';
-        } else {
-          dot.classList.remove('active');
-          dot.style.backgroundColor = 'rgba(128, 128, 128, 0.3)';
-          dot.style.width = '12px';
-        }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['hero_title', config.hero_title || defaultConfig.hero_title],
+          ['hero_tagline', config.hero_tagline || defaultConfig.hero_tagline],
+          ['about_intro', config.about_intro || defaultConfig.about_intro]
+        ])
       });
     }
 
-    document.querySelectorAll('.carousel-dot').forEach((dot, index) => {
-      dot.addEventListener('click', () => {
-        currentTestimonialIndex = index;
-        rotateTestimonial();
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu when clicking a link
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
       });
     });
 
-    setInterval(rotateTestimonial, 5000);
-
+    // Smooth scroll for navigation links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));
         if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          const mobileMenu = document.getElementById('mobile-menu');
-          if (mobileMenu) mobileMenu.classList.add('hidden');
+          const headerOffset = 80;
+          const elementPosition = target.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          });
         }
       });
     });
 
-    initializeApp();
+    // Header background on scroll
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('shadow-md');
+      } else {
+        header.classList.remove('shadow-md');
+      }
+    });
+
+    // Intersection Observer for section animations
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.section').forEach(section => {
+      sectionObserver.observe(section);
+    });
+
+    // Skill bars animation
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const skillBars = entry.target.querySelectorAll('.skill-bar');
+          skillBars.forEach(bar => {
+            const width = bar.style.width;
+            bar.style.width = '0';
+            setTimeout(() => {
+              bar.style.width = width;
+            }, 100);
+          });
+        }
+      });
+    }, { threshold: 0.5 });
+
+    const skillSection = document.querySelector('#about');
+    if (skillSection) {
+      skillObserver.observe(skillSection);
+    }
+
+    // Contact form handling
+    const contactForm = document.getElementById('contact-form');
+    const formSuccess = document.getElementById('form-success');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Get form data
+      const formData = new FormData(contactForm);
+      const name = formData.get('name');
+      const email = formData.get('email');
+      const message = formData.get('message');
+      
+      // Show success message
+      formSuccess.classList.remove('hidden');
+      contactForm.reset();
+      
+      // Hide success message after 5 seconds
+      setTimeout(() => {
+        formSuccess.classList.add('hidden');
+      }, 5000);
+    });
   </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a144bbcc544a458',t:'MTc2MzYwMzQyMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c8eebf815fd8ce5',t:'MTc3MDI1Nzk1NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
